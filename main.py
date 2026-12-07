@@ -2,6 +2,7 @@
 """One Perfect Dish: Rendang Sapi — a concrete Indonesian recipe.
 
 Writes the chosen recipe to /output/entry.txt (UTF-8, 1-1000 chars).
+Gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters, not only white space.
 """
 import os
 
@@ -23,6 +24,7 @@ def main():
     text = RECIPE.strip() + "\n"
     assert 1 <= len(text) <= 1000, f"entry is {len(text)} chars, must be 1-1000"
     with open(OUT, "w", encoding="utf-8") as f:
+        # Write the recipe verbatim as the entry.
         f.write(text)
     print(f"wrote {OUT}: {len(text)} chars")
 
